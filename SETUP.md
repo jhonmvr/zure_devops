@@ -25,9 +25,10 @@ pip install -r requirements.txt
      - Formato: `https://dev.azure.com/{tu-organizacion}/{proyecto}` o `https://{tu-organizacion}.visualstudio.com/{proyecto}`
      - Ejemplo: `https://lagcloud.visualstudio.com/Control%20de%20Cambios%20y%20Errores`
 
-3. **Obtener el nombre del proyecto**:
-   - El nombre exacto del proyecto en Azure DevOps
-   - Si usaste la Opción 2 en el paso anterior, puedes dejar este campo vacío y el código lo extraerá de la URL
+3. **Configuración de proyectos (OPCIONAL)**:
+   - **Opción A (Recomendada)**: Dejar `AZURE_DEVOPS_PROJECTS` vacío - el bot obtendrá automáticamente todos los proyectos de la organización
+   - **Opción B**: Configurar proyectos específicos separados por comas: `AZURE_DEVOPS_PROJECTS=Proyecto1,Proyecto2,Proyecto3`
+   - Si no configuras proyectos, el bot trabajará con TODOS los proyectos de la organización automáticamente
 
 ### 3. Configurar Microsoft Teams
 
@@ -46,15 +47,19 @@ pip install -r requirements.txt
 
 2. Edita el archivo `.env` con tus valores:
    ```env
-   # Opción 1: URL de organización y proyecto por separado
+   # Azure DevOps Configuration
    AZURE_DEVOPS_ORG_URL=https://lagcloud.visualstudio.com
-   AZURE_DEVOPS_PROJECT=Control de Cambios y Errores
-   
-   # Opción 2: URL completa (el proyecto se extrae automáticamente)
-   # AZURE_DEVOPS_ORG_URL=https://lagcloud.visualstudio.com/Control%20de%20Cambios%20y%20Errores
-   # AZURE_DEVOPS_PROJECT=
-   
    AZURE_DEVOPS_PAT=tu-personal-access-token
+   
+   # Proyectos (OPCIONAL - si no se configura, se obtienen automáticamente todos)
+   # AZURE_DEVOPS_PROJECTS=Control de Cambios y Errores,Proyecto 2,Proyecto 3
+   
+   # O un solo proyecto (compatibilidad con versión anterior)
+   # AZURE_DEVOPS_PROJECT=Control de Cambios y Errores
+   
+   # Si no configuras proyectos, el bot trabajará con TODOS los proyectos de la organización
+   
+   # Microsoft Teams
    TEAMS_WEBHOOK_URL=https://outlook.office.com/webhook/tu-webhook-url
    
    # Ajusta los horarios según tu zona horaria
@@ -114,6 +119,30 @@ El bot envía los siguientes tipos de notificaciones:
 
 4. **Notificaciones de Horas de Trabajo**:
    - Alertan cuando un usuario no ha cumplido las horas mínimas
+
+## Colección de Postman
+
+Se incluye una colección de Postman (`postman_collection.json`) para probar manualmente todos los endpoints de Azure DevOps:
+
+1. **Importar la colección en Postman**:
+   - Abre Postman
+   - Click en "Import"
+   - Selecciona el archivo `postman_collection.json`
+
+2. **Configurar variables de entorno en Postman**:
+   - Ve a la colección → Variables
+   - Actualiza:
+     - `ORG_URL`: Tu URL de organización
+     - `PROJECT_NAME`: Nombre de un proyecto (para pruebas)
+     - `PROJECT_ID`: ID del proyecto (obtenerlo de "Obtener todos los proyectos")
+     - `PAT`: Tu Personal Access Token
+     - `USER_EMAIL`: Email de un usuario para pruebas
+
+3. **Endpoints disponibles**:
+   - **Proyectos**: Obtener todos los proyectos, obtener proyecto por ID
+   - **Equipos y Miembros**: Obtener equipos, obtener miembros de equipos
+   - **Identidades**: Obtener todos los usuarios de la organización
+   - **Work Items**: Queries WIQL, obtener detalles de work items
 
 ## Solución de Problemas
 

@@ -21,7 +21,8 @@ Aplicación MVP para crear reportes y notificaciones de Azure DevOps mediante Mi
 2. Configura las siguientes variables en `.env`:
    - `AZURE_DEVOPS_ORG_URL`: URL de tu organización de Azure DevOps
    - `AZURE_DEVOPS_PAT`: Personal Access Token de Azure DevOps
-   - `AZURE_DEVOPS_PROJECT`: Nombre del proyecto
+   - `AZURE_DEVOPS_PROJECTS`: Lista de proyectos separados por comas (ej: `Proyecto1,Proyecto2,Proyecto3`)
+     - También puedes usar `AZURE_DEVOPS_PROJECT` para un solo proyecto (compatibilidad)
    - `TEAMS_WEBHOOK_URL`: Webhook URL de Microsoft Teams
    - Horarios de trabajo y zona horaria
 

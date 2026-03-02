@@ -24,13 +24,15 @@ def main():
     
     print("\nOpciones disponibles:")
     print("1. Generar todos los reportes")
-    print("2. Reporte de proyectos")
-    print("3. Reporte de miembros del equipo")
-    print("4. Reporte de elementos de trabajo")
-    print("5. Reporte resumen diario")
-    print("6. Salir")
+    print("2. Reporte de todos los proyectos configurados")
+    print("3. Reporte completo de colaboradores (todos los proyectos)")
+    print("4. Resumen multi-proyecto")
+    print("5. Reporte de miembros del equipo (proyecto actual)")
+    print("6. Reporte de elementos de trabajo")
+    print("7. Reporte resumen diario")
+    print("8. Salir")
     
-    choice = input("\nSelecciona una opción (1-6): ").strip()
+    choice = input("\nSelecciona una opción (1-8): ").strip()
     
     try:
         if choice == "1":
@@ -41,26 +43,36 @@ def main():
                 print(f"   - {report_type}: {filepath}")
         
         elif choice == "2":
-            print("\n📊 Generando reporte de proyectos...")
-            filepath = generator.generate_projects_report()
+            print("\n📊 Generando reporte de todos los proyectos configurados...")
+            filepath = generator.generate_all_projects_report()
             print(f"✅ Reporte generado: {filepath}")
         
         elif choice == "3":
+            print("\n📊 Generando reporte completo de colaboradores...")
+            filepath = generator.generate_collaborators_report()
+            print(f"✅ Reporte generado: {filepath}")
+        
+        elif choice == "4":
+            print("\n📊 Generando resumen multi-proyecto...")
+            filepath = generator.generate_cross_project_summary()
+            print(f"✅ Reporte generado: {filepath}")
+        
+        elif choice == "5":
             print("\n📊 Generando reporte de miembros del equipo...")
             filepath = generator.generate_team_members_report()
             print(f"✅ Reporte generado: {filepath}")
         
-        elif choice == "4":
+        elif choice == "6":
             print("\n📊 Generando reporte de elementos de trabajo...")
             filepath = generator.generate_work_items_report()
             print(f"✅ Reporte generado: {filepath}")
         
-        elif choice == "5":
+        elif choice == "7":
             print("\n📊 Generando reporte resumen diario...")
             filepath = generator.generate_daily_summary_report()
             print(f"✅ Reporte generado: {filepath}")
         
-        elif choice == "6":
+        elif choice == "8":
             print("👋 ¡Hasta luego!")
             sys.exit(0)
         

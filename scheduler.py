@@ -47,9 +47,13 @@ class NotificationScheduler:
             minutes=Config.NOTIFICATION_BEFORE_END_MINUTES
         )
         
+        # Hora de reporte PM (30 minutos antes del fin de jornada)
+        pm_report_time = work_end - timedelta(minutes=30)
+        
         return {
             'morning': notification_before_start.strftime('%H:%M'),
             'evening': notification_before_end.strftime('%H:%M'),
+            'pm_report': pm_report_time.strftime('%H:%M'),
         }
     
     def setup_schedule(self):
@@ -66,9 +70,15 @@ class NotificationScheduler:
             self._send_evening_notification
         )
         
+        # Reporte PM (30 minutos antes del fin de jornada, solo días laborables)
+        schedule.every().day.at(times['pm_report']).do(
+            self._send_pm_report_notification
+        )
+        
         print(f"📅 Notificaciones programadas:")
         print(f"   - Matutina: {times['morning']}")
         print(f"   - Vespertina: {times['evening']}")
+        print(f"   - Reporte PM: {times['pm_report']} (solo días laborables)")
     
     def _send_morning_notification(self):
         """Envía notificación matutina"""
@@ -79,6 +89,19 @@ class NotificationScheduler:
         """Envía notificación vespertina"""
         print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Enviando notificación vespertina...")
         self.notifier.send_evening_notification()
+    
+    def _send_pm_report_notification(self):
+        """Envía reporte PM (solo en días laborables)"""
+        tz = Config.get_timezone()
+        now = datetime.now(tz)
+        
+        # Verificar si es día laborable
+        if not Config.is_work_day(now):
+            print(f"[{now.strftime('%Y-%m-%d %H:%M:%S')}] Saltando reporte PM (no es día laborable)")
+            return
+        
+        print(f"[{now.strftime('%Y-%m-%d %H:%M:%S')}] Enviando reporte PM...")
+        self.notifier.send_pm_report_notification(now)
     
     def _run_scheduler(self):
         """Ejecuta el scheduler en un hilo separado"""

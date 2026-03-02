@@ -1,0 +1,486 @@
+{
+	"info": {
+		"_postman_id": "azure-devops-bot-multiproyecto",
+		"name": "Azure DevOps Bot - Multi-Proyecto API Testing",
+		"description": "Colección para probar todos los endpoints de Azure DevOps usados por el bot multi-proyecto",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "username",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "password",
+				"value": "{{PAT}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "ORG_URL",
+			"value": "https://lagcloud.visualstudio.com",
+			"type": "string"
+		},
+		{
+			"key": "PROJECT_NAME",
+			"value": "Control de Cambios y Errores",
+			"type": "string"
+		},
+		{
+			"key": "PROJECT_ID",
+			"value": "cb0efe88-a278-4abb-9463-0c571c526267",
+			"type": "string"
+		},
+		{
+			"key": "PAT",
+			"value": "tu-personal-access-token",
+			"type": "string"
+		},
+		{
+			"key": "API_VERSION",
+			"value": "7.1",
+			"type": "string"
+		},
+		{
+			"key": "USER_EMAIL",
+			"value": "usuario@ejemplo.com",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Proyectos",
+			"item": [
+				{
+					"name": "Obtener todos los proyectos",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/_apis/projects?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["_apis", "projects"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Obtiene la lista de todos los proyectos en la organización. Úsalo para obtener los IDs de los proyectos que necesitas."
+					}
+				},
+				{
+					"name": "Obtener proyecto por ID",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/_apis/projects/{{PROJECT_ID}}?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["_apis", "projects", "{{PROJECT_ID}}"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Obtiene los detalles de un proyecto específico por su ID"
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Equipos y Miembros",
+			"item": [
+				{
+					"name": "Obtener equipos del proyecto",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/_apis/projects/{{PROJECT_ID}}/teams?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["_apis", "projects", "{{PROJECT_ID}}", "teams"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Obtiene todos los equipos de un proyecto. Necesitas el PROJECT_ID de la respuesta anterior."
+					}
+				},
+				{
+					"name": "Obtener miembros de un equipo",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/_apis/projects/{{PROJECT_ID}}/teams/:teamId/members?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["_apis", "projects", "{{PROJECT_ID}}", "teams", ":teamId", "members"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							],
+							"variable": [
+								{
+									"key": "teamId",
+									"value": "1d4ac7f2-062c-49f0-954c-f13e3a1b30a5",
+									"description": "ID del equipo (obtenerlo de la respuesta de 'Obtener equipos del proyecto')"
+								}
+							]
+						},
+						"description": "Obtiene los miembros de un equipo específico. Necesitas el teamId de la respuesta anterior."
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Identidades (Todos los usuarios)",
+			"item": [
+				{
+					"name": "Obtener todas las identidades de la organización",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/_apis/identities?api-version={{API_VERSION}}&filterValue=&queryMembership=None",
+							"host": ["{{ORG_URL}}"],
+							"path": ["_apis", "identities"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								},
+								{
+									"key": "filterValue",
+									"value": "",
+									"description": "Filtro opcional para buscar usuarios específicos"
+								},
+								{
+									"key": "queryMembership",
+									"value": "None",
+									"description": "None = todos, Direct = solo miembros directos"
+								}
+							]
+						},
+						"description": "Obtiene todas las identidades/usuarios de la organización completa. Requiere permisos de lectura de identidades."
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Work Items (WIQL)",
+			"item": [
+				{
+					"name": "Query WIQL - Todos los work items activos",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"SELECT [System.Id], [System.Title], [System.State], [System.AssignedTo], [System.WorkItemType], [System.CreatedDate], [System.ChangedDate] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.WorkItemType] IN ('User Story', 'Task', 'Bug', 'Feature') AND [System.State] <> 'Closed' ORDER BY [System.ChangedDate] DESC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ORG_URL}}/{{PROJECT_NAME}}/_apis/wit/wiql?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["{{PROJECT_NAME}}", "_apis", "wit", "wiql"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Ejecuta una query WIQL para obtener work items activos del proyecto"
+					}
+				},
+				{
+					"name": "Query WIQL - Tareas pendientes",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"SELECT [System.Id], [System.Title], [System.State], [System.AssignedTo], [System.WorkItemType], [System.CreatedDate], [System.ChangedDate] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.State] IN ('New', 'Active', 'To Do', 'In Progress') ORDER BY [System.ChangedDate] DESC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ORG_URL}}/{{PROJECT_NAME}}/_apis/wit/wiql?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["{{PROJECT_NAME}}", "_apis", "wit", "wiql"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Obtiene todas las tareas pendientes (no cerradas) del proyecto"
+					}
+				},
+				{
+					"name": "Query WIQL - Work items de un usuario",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"SELECT [System.Id], [System.Title], [System.State], [System.AssignedTo], [System.WorkItemType], [System.CreatedDate], [System.ChangedDate] FROM WorkItems WHERE [System.TeamProject] = @project AND [System.AssignedTo] = '{{USER_EMAIL}}' ORDER BY [System.ChangedDate] DESC\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{ORG_URL}}/{{PROJECT_NAME}}/_apis/wit/wiql?api-version={{API_VERSION}}",
+							"host": ["{{ORG_URL}}"],
+							"path": ["{{PROJECT_NAME}}", "_apis", "wit", "wiql"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								}
+							]
+						},
+						"description": "Obtiene todos los work items asignados a un usuario específico"
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Work Items (Detalles)",
+			"item": [
+				{
+					"name": "Obtener work items por IDs",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/{{PROJECT_NAME}}/_apis/wit/workitems?ids=1,2,3&api-version={{API_VERSION}}&$expand=all",
+							"host": ["{{ORG_URL}}"],
+							"path": ["{{PROJECT_NAME}}", "_apis", "wit", "workitems"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "1,2,3",
+									"description": "IDs de work items separados por coma (obtenerlos de la respuesta WIQL)"
+								},
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								},
+								{
+									"key": "$expand",
+									"value": "all"
+								}
+							]
+						},
+						"description": "Obtiene los detalles completos de múltiples work items por sus IDs"
+					}
+				},
+				{
+					"name": "Obtener un work item específico",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "{{PAT}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{ORG_URL}}/{{PROJECT_NAME}}/_apis/wit/workitems/:workItemId?api-version={{API_VERSION}}&$expand=all",
+							"host": ["{{ORG_URL}}"],
+							"path": ["{{PROJECT_NAME}}", "_apis", "wit", "workitems", ":workItemId"],
+							"query": [
+								{
+									"key": "api-version",
+									"value": "{{API_VERSION}}"
+								},
+								{
+									"key": "$expand",
+									"value": "all"
+								}
+							],
+							"variable": [
+								{
+									"key": "workItemId",
+									"value": "123",
+									"description": "ID del work item"
+								}
+							]
+						},
+						"description": "Obtiene los detalles completos de un work item específico, incluyendo campos de tiempo (CompletedWork, OriginalEstimate, RemainingWork)"
+					}
+				}
+			]
+		}
+	]
+}

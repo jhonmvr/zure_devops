@@ -13,3 +13,4 @@ ENV/
 *.csv
 reports/
 .DS_Store
+.cursor/
